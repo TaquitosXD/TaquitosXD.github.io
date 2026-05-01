@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Florería La Toscana</title>
+
+<link rel="icon" href="logoarriba.png" type="image/png">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #fffafc;
+}
+
+header {
+  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('logogrande.png');
+  background-size: cover;
+  background-position: center;
+  color: pink;
+  padding: 140px 20px;
+  text-align: center;
+}
+
+/* 🔹 BOTÓN HAMBURGUESA (AGREGADO) */
+.menu-btn {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  font-size: 28px;
+  background: #f8bbd0;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  z-index: 2000;
+  border-radius: 8px;
+}
+
+/* 🔹 MENÚ MODIFICADO (MISMO NAV PERO CON ANIMACIÓN) */
+nav {
+  position: fixed;
+  top: 0;
+  left: -220px;
+  width: 200px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #f8bbd0;
+  transition: 0.3s;
+  z-index: 1500;
+}
+
+nav.active {
+  left: 0;
+}
+
+nav a {
+  margin: 15px 0;
+  text-decoration: none;
+  color: #880e4f;
+  font-weight: bold;
+}
+
+.hero {
+  text-align: center;
+  padding: 50px 20px;
+  background-color: #fce4ec;
+}
+
+.catalogo {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 20px;
+}
+
+@media (max-width: 1024px) {
+  .catalogo {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .catalogo {
+    grid-template-columns: 1fr;
+  }
+}
+
+.producto {
+  background: white;
+  border-radius: 15px;
+  border: 2px solid #fce4ec;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.producto:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.producto img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  padding: 40px;
+}
+
+.info img {
+  width: 50%;
+  max-width: 500px;
+  border-radius: 10px;
+}
+
+.info-texto {
+  width: 50%;
+}
+
+footer {
+  background-color: #e91e63;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #25d366;
+  color: white;
+  font-size: 25px;
+  padding: 15px;
+  border-radius: 50%;
+  text-decoration: none;
+}
+
+@media (max-width: 768px) {
+  .info {
+    flex-direction: column;
+  }
+
+  .info img,
+  .info-texto {
+    width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔹 BOTÓN (AGREGADO) -->
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<header>
+  <h1 style="font-style: italic;">"La Toscana🌻"</h1>
+</header>
+
+<!-- 🔹 SOLO SE AGREGÓ id="menu" -->
+<nav id="menu">
+  <a href="#">Inicio</a>
+  <a href="#catalogo">Catálogo</a>
+  <a href="#contacto">Contacto</a>
+</nav>
+
+<main>
+
+<section class="hero">
+  <h2>Bienvenido a nuestra florería</h2>
+  <p>Flores frescas, hermosas y con entrega rápida</p>
+</section>
+
+<!-- 🔥 TODO TU CATÁLOGO COMPLETO (NO SE QUITÓ NADA) -->
+<section id="catalogo" class="catalogo">
+
+  <article class="producto">
+    <a href="bouquetss.html">
+      <img src="BouquetsPortada.jpeg" alt="Bouquets">
+      <h3>Bouquets</h3>
+    </a>
+  </article>
+
+  <article class="producto">
+    <a href="arreglos.html">
+      <img src="arregloportada.jpeg" alt="Arreglos florales">
+      <h3>Arreglos</h3>
+    </a>
+  </article>
+
+  <article class="producto">
+    <a href="Novia-XV.html">
+      <img src="ramoportada.jpeg" alt="Ramos de novia">
+      <h3>Ramos D' Novia-XV</h3>
+    </a>
+  </article>
+
+  <article class="producto">
+    <a href="centros.html">
+      <img src="centromesaportada.jpeg">
+      <h3>Centros de Mesa</h3>
+    </a>
+  </article>
+
+  <article class="producto">
+    <a href="coronas.html">
+      <img src="coronaportada.jpeg">
+      <h3>Fúnebres</h3>
+    </a>
+  </article>
+
+  <article class="producto">
+    <a href="corazones.html">
+      <img src="corazonportada.jpeg">
+      <h3>Corazones</h3>
+    </a>
+  </article>
+
+  <article class="producto">
+    <a href="mesaprincipal.html">
+      <img src="mesaprincipalportada.jpeg">
+      <h3>Mesa Principal</h3>
+    </a>
+  </article>
+
+  <article class="producto">
+    <a href="arcosfloral.html">
+      <img src="arcoportada.jpeg">
+      <h3>Arcos Florales</h3>
+    </a>
+  </article>
+
+  <article class="producto">
+    <a href="carrosxv.html">
+      <img src="carroxvportada.jpeg">
+      <h3>Arreglos D' Carro</h3>
+    </a>
+  </article>
+
+  <article class="producto">
+    <a href="presidium.html">
+      <img src="presidiumportada.jpeg">
+      <h3>Arreglos Presidium</h3>
+    </a>
+  </article>
+
+  <article class="producto">
+    <a href="Decoraciones.html">
+      <img src="decoracionesportada.jpeg">
+      <h3>Decoraciones</h3>
+    </a>
+  </article>
+
+  <article class="producto">
+    <a href="extras.html">
+      <img src="extrasportada.jpeg">
+      <h3>Extras</h3>
+    </a>
+  </article>
+
+</section>
+
+<section class="info">
+  <img src="nosotros.jpg">
+
+  <div class="info-texto">
+    <h2>Sobre Nosotros 🌸</h2>
+    <p>En Florería La Toscana creamos arreglos únicos con flores frescas.</p>
+  </div>
+</section>
+
+<section id="contacto" class="hero">
+  <h2>Contacto</h2>
+  <p>📞 443-239-3286</p>
+  <p>📧 latoscanafloreria@gmail.com</p>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 Florería La Toscana</p>
+</footer>
+
+<a href="https://wa.me/524432393286" target="_blank" class="whatsapp">💬</a>
+
+<!-- 🔹 SCRIPT (AGREGADO) -->
+<script>
+function toggleMenu() {
+  document.getElementById("menu").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

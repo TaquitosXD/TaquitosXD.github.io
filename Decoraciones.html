@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decoraciones - Florería La Toscana</title>
+
+<link rel="icon" href="logoarriba.png" type="image/png">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #fffdfd;
+}
+
+header {
+  background-color: #f8bbd0;
+  color: #880e4f;
+  text-align: center;
+  padding: 20px;
+}
+
+/* 🔹 BOTÓN HAMBURGUESA */
+.menu-btn {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  font-size: 28px;
+  background: #f8bbd0;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  z-index: 2000;
+  border-radius: 8px;
+}
+
+/* 🔹 MENÚ */
+nav {
+  position: fixed;
+  top: 0;
+  left: -220px;
+  width: 220px;
+  height: 100%;
+  background-color: #fce4ec;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+  z-index: 1500;
+}
+
+nav.active {
+  left: 0;
+}
+
+nav a {
+  text-decoration: none;
+  color: #ad1457;
+  font-weight: bold;
+  margin: 12px 0;
+}
+
+/* 🔽 SUBMENÚ */
+.submenu-items {
+  display: none;
+  flex-direction: column;
+}
+
+.submenu.active .submenu-items {
+  display: flex;
+}
+
+.submenu-items a {
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+h2 {
+  text-align: center;
+  color: #d81b60;
+  margin-top: 30px;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  padding: 20px;
+}
+
+.item {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  text-align: center;
+  padding: 10px;
+}
+
+.item img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.precio {
+  color: #d81b60;
+  font-weight: bold;
+}
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(8px);
+  background-color: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-contenido {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.modal-contenido img {
+  max-width: 400px;
+  max-height: 400px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.precio-modal {
+  color: #d81b60;
+  font-size: 22px;
+  margin-top: 10px;
+}
+
+.cerrar {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 30px;
+  color: white;
+  cursor: pointer;
+}
+
+.flecha {
+  position: absolute;
+  top: 50%;
+  font-size: 40px;
+  color: white;
+  cursor: pointer;
+}
+
+.izquierda { left: 30px; }
+.derecha { right: 30px; }
+
+@media (max-width: 768px) {
+  .galeria {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔹 BOTÓN -->
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<header>
+  <h1>Decoraciones 🌸</h1>
+</header>
+
+<!-- 🔹 MENÚ -->
+<nav id="menu">
+  <a href="prueba 2.html">Inicio</a>
+
+  <div class="submenu">
+    <a href="#" onclick="toggleSubmenu(event)">Catálogo ▾</a>
+
+    <div class="submenu-items">
+      <a href="bouquetss.html">Bouquets</a>
+      <a href="arreglos.html">Arreglos</a>
+      <a href="Novia-XV.html">Ramos D' Novia-XV</a>
+      <a href="centros.html">Centros de Mesa</a>
+      <a href="coronas.html">Fúnebres</a>
+      <a href="corazones.html">Corazones</a>
+      <a href="mesaprincipal.html">Mesa Principal</a>
+      <a href="arcosfloral.html">Arcos Florales</a>
+      <a href="carrosxv.html">Arreglos D' Carro</a>
+      <a href="presidium.html">Arreglos Presidium</a>
+      <a href="Decoraciones.html">Decoraciones</a>
+      <a href="extras.html">Extras</a>
+    </div>
+  </div>
+
+  <a href="prueba 2.html#contacto">Contacto</a>
+</nav>
+
+<!-- 🎈 GLOBOS -->
+<h2>Decoraciones con Globos 🎈</h2>
+
+<section class="galeria">
+<div class="item"><img src="decoracion1.jpg" onclick="abrir(0)"><p>Decoración1</p><p class="precio">$800 MXN</p></div>
+<div class="item"><img src="decoracion2.jpg" onclick="abrir(1)"><p>Decoración2</p><p class="precio">$850 MXN</p></div>
+<div class="item"><img src="decoracion3.jpg" onclick="abrir(2)"><p>Decoración3</p><p class="precio">$900 MXN</p></div>
+<div class="item"><img src="globos4.jpg" onclick="abrir(3)"><p>Decoración4</p><p class="precio">$950 MXN</p></div>
+<div class="item"><img src="globos5.jpg" onclick="abrir(4)"><p>Decoración5</p><p class="precio">$1000 MXN</p></div>
+
+<div class="item"><img src="globos6.jpg" onclick="abrir(5)"><p>Decoración6</p><p class="precio">$800 MXN</p></div>
+<div class="item"><img src="globos7.jpg" onclick="abrir(6)"><p>Decoración7</p><p class="precio">$850 MXN</p></div>
+<div class="item"><img src="globos8.jpg" onclick="abrir(7)"><p>Decoración8</p><p class="precio">$900 MXN</p></div>
+<div class="item"><img src="globos9.jpg" onclick="abrir(8)"><p>Decoración9</p><p class="precio">$950 MXN</p></div>
+<div class="item"><img src="globos10.jpg" onclick="abrir(9)"><p>Decoración10</p><p class="precio">$1000 MXN</p></div>
+</section>
+
+<!-- 🪑 MESAS -->
+<h2>Mesas y Sillas 🪑</h2>
+
+<section class="galeria">
+<div class="item"><img src="mesa1.jpg" onclick="abrir(10)"><p>Mesa 1</p><p class="precio">$1200 MXN</p></div>
+<div class="item"><img src="mesa2.jpg" onclick="abrir(11)"><p>Mesa 2</p><p class="precio">$1300 MXN</p></div>
+<div class="item"><img src="mesa3.jpg" onclick="abrir(12)"><p>Mesa 3</p><p class="precio">$1400 MXN</p></div>
+<div class="item"><img src="mesa4.jpg" onclick="abrir(13)"><p>Mesa 4</p><p class="precio">$1500 MXN</p></div>
+<div class="item"><img src="mesa5.jpg" onclick="abrir(14)"><p>Mesa 5</p><p class="precio">$1600 MXN</p></div>
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <span class="cerrar" onclick="cerrar()">✖</span>
+  <span class="flecha izquierda" onclick="anterior()">❮</span>
+
+  <div class="modal-contenido">
+    <img id="imgGrande">
+    <p id="precioModal" class="precio-modal"></p>
+  </div>
+
+  <span class="flecha derecha" onclick="siguiente()">❯</span>
+</div>
+
+<!-- 🔹 MENÚ SCRIPT -->
+<script>
+function toggleMenu() {
+  document.getElementById("menu").classList.toggle("active");
+}
+
+function toggleSubmenu(e) {
+  e.preventDefault();
+  document.querySelector(".submenu").classList.toggle("active");
+}
+</script>
+
+<!-- 🔹 TU SCRIPT ORIGINAL -->
+<script>
+let imagenes = [
+"decoracion1.jpg","decoracion2.jpg","decoracion3.jpg","globos4.jpg","globos5.jpg",
+"globos6.jpg","globos7.jpg","globos8.jpg","globos9.jpg","globos10.jpg",
+"mesa1.jpg","mesa2.jpg","mesa3.jpg","mesa4.jpg","mesa5.jpg"
+];
+
+let precios = [
+"$800 MXN","$850 MXN","$900 MXN","$950 MXN","$1000 MXN",
+"$800 MXN","$850 MXN","$900 MXN","$950 MXN","$1000 MXN",
+"$1200 MXN","$1300 MXN","$1400 MXN","$1500 MXN","$1600 MXN"
+];
+
+let index = 0;
+
+function abrir(i){
+  index = i;
+  document.getElementById("modal").style.display = "flex";
+  document.getElementById("imgGrande").src = imagenes[index];
+  document.getElementById("precioModal").innerText = precios[index];
+}
+
+function cerrar(){
+  document.getElementById("modal").style.display = "none";
+}
+
+function siguiente(){
+  index = (index + 1) % imagenes.length;
+  abrir(index);
+}
+
+function anterior(){
+  index = (index - 1 + imagenes.length) % imagenes.length;
+  abrir(index);
+}
+</script>
+
+</body>
+</html>

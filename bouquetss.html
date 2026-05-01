@@ -1,0 +1,335 @@
+<!DOCTYPE html>   
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productos - Florería La Toscana</title>
+
+<link rel="icon" href="logoarriba.png" type="image/png">
+
+<style>
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #fffdfd;
+}
+
+header {
+  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('logogrande.png');
+  background-size: cover;
+  background-position: center;
+  color: gold;
+  padding: 180px 20px;
+  text-align: center;
+}
+
+/* 🔹 BOTÓN HAMBURGUESA */
+.menu-btn {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  font-size: 28px;
+  background: #f8bbd0;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  z-index: 2000;
+  border-radius: 8px;
+}
+
+/* 🔹 MENÚ */
+nav {
+  position: fixed;
+  top: 0;
+  left: -220px;
+  width: 220px;
+  height: 100%;
+  background-color: #fce4ec;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+  z-index: 1500;
+}
+
+nav.active {
+  left: 0;
+}
+
+nav a {
+  text-decoration: none;
+  color: #ad1457;
+  font-weight: bold;
+  margin: 12px 0;
+}
+
+/* 🔽 SUBMENÚ */
+.submenu {
+  text-align: center;
+}
+
+.submenu-items {
+  display: none;
+  flex-direction: column;
+  margin-top: 10px;
+}
+
+.submenu-items a {
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+/* activo */
+.submenu.active .submenu-items {
+  display: flex;
+}
+
+h2 {
+  text-align: center;
+  color: #d81b60;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 20px;
+}
+
+.item {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  text-align: center;
+  padding: 10px;
+}
+
+.item img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.item img:hover {
+  transform: scale(1.05);
+}
+
+.precio {
+  color: #d81b60;
+  font-weight: bold;
+}
+
+footer {
+  background-color: #f8bbd0;
+  color: #880e4f;
+  text-align: center;
+  padding: 15px;
+}
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(8px);
+  background-color: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-contenido {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.modal-contenido img {
+  max-width: 400px;
+  width: 100%;
+  border-radius: 10px;
+}
+
+.precio-modal {
+  color: #d81b60;
+  font-size: 22px;
+  margin-top: 10px;
+}
+
+.cerrar {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 30px;
+  color: white;
+  cursor: pointer;
+}
+
+.flecha {
+  position: absolute;
+  top: 50%;
+  font-size: 40px;
+  color: white;
+  cursor: pointer;
+}
+
+.izquierda { left: 30px; }
+.derecha { right: 30px; }
+
+@media (max-width: 768px) {
+  .galeria {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔹 BOTÓN -->
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<header>
+  
+</header>
+
+<!-- 🔹 MENÚ CON SUBMENÚ -->
+<nav id="menu">
+  <a href="prueba 2.html">Inicio</a>
+
+  <div class="submenu">
+    <a href="#" onclick="toggleSubmenu(event)">Catálogo ▾</a>
+
+    <div class="submenu-items">
+      <a href="bouquetss.html">Bouquets</a>
+      <a href="arreglos.html">Arreglos</a>
+      <a href="Novia-XV.html">Ramos D' Novia-XV</a>
+      <a href="centros.html">Centros de Mesa</a>
+      <a href="coronas.html">Fúnebres</a>
+      <a href="corazones.html">Corazones</a>
+      <a href="mesaprincipal.html">Mesa Principal</a>
+      <a href="arcosfloral.html">Arcos Florales</a>
+      <a href="carrosxv.html">Arreglos D' Carro</a>
+      <a href="presidium.html">Arreglos Presidium</a>
+      <a href="Decoraciones.html">Decoraciones</a>
+      <a href="extras.html">Extras</a>
+    </div>
+  </div>
+
+  <a href="prueba 2.html#contacto">Contacto</a>
+</nav>
+
+<h2>Catálogo de Productos</h2>
+
+<section class="galeria">
+
+  <!-- TU CONTENIDO ORIGINAL -->
+  <div class="item"><img src="bouquet1.jpeg" onclick="abrir(0)">-<p class="precio">$0 MXN</p></div>
+  <div class="item"><img src="bouquet2.jpeg" onclick="abrir(1)">-<p class="precio">$0 MXN</p></div>
+  <div class="item"><img src="bouquet3.jpeg" onclick="abrir(2)">-<p class="precio">$0 MXN</p></div>
+  <div class="item"><img src="bouquet4.jpeg" onclick="abrir(3)">-<p class="precio">$0 MXN</p></div>
+
+  <div class="item"><img src="bouquet5.jpeg" onclick="abrir(4)">-<p class="precio">$0 MXN</p></div>
+  <div class="item"><img src="bouquet6.jpeg" onclick="abrir(5)">-<p class="precio">$0 MXN</p></div>
+  <div class="item"><img src="bouquet7.jpeg" onclick="abrir(6)">-<p class="precio">$0 MXN</p></div>
+  <div class="item"><img src="bouquet8.jpeg" onclick="abrir(7)">-<p class="precio">$0 MXN</p></div>
+
+  <div class="item"><img src="bouquet9.jpeg" onclick="abrir(8)">-<p class="precio">$0 MXN</p></div>
+  <div class="item"><img src="bouquet10.jpeg" onclick="abrir(9)">-<p class="precio">$0 MXN</p></div>
+  <div class="item"><img src="bouquet11.jpeg" onclick="abrir(10)">-<p class="precio">$0 MXN</p></div>
+  <div class="item"><img src="bouquet12.jpeg" onclick="abrir(11)">-<p class="precio">$0 MXN</p></div>
+
+  <div class="item"><img src="bouquet13.jpeg" onclick="abrir(12)">-<p class="precio">$0 MXN</p></div>
+  <div class="item"><img src="bouquet14.jpeg" onclick="abrir(13)">-<p class="precio">$0 MXN</p></div>
+  <div class="item"><img src="bouquet15.jpeg" onclick="abrir(14)">-<p class="precio">$0 MXN</p></div>
+  <div class="item"><img src="bouquet16.jpeg" onclick="abrir(15)">-<p class="precio">$0 MXN</p></div>
+
+  <div class="item"><img src="bouquet17.jpeg" onclick="abrir(16)">-<p class="precio">$0 MXN</p></div>
+  <div class="item"><img src="bouquet18.jpeg" onclick="abrir(17)">-<p class="precio">$0 MXN</p></div>
+  <div class="item"><img src="bouquet19.jpeg" onclick="abrir(18)">-<p class="precio">$0 MXN</p></div>
+  <div class="item"><img src="bouquet20.jpeg" onclick="abrir(19)">-<p class="precio">$0 MXN</p></div>
+
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <span class="cerrar" onclick="cerrar()">✖</span>
+  <span class="flecha izquierda" onclick="anterior()">❮</span>
+
+  <div class="modal-contenido">
+    <img id="imgGrande">
+    <p id="precioModal" class="precio-modal"></p>
+  </div>
+
+  <span class="flecha derecha" onclick="siguiente()">❯</span>
+</div>
+
+<footer>
+  <p>© 2026 Florería La Toscana</p>
+</footer>
+
+<!-- 🔹 MENÚ -->
+<script>
+function toggleMenu() {
+  document.getElementById("menu").classList.toggle("active");
+}
+
+function toggleSubmenu(e) {
+  e.preventDefault();
+  document.querySelector(".submenu").classList.toggle("active");
+}
+</script>
+
+<!-- 🔹 TU SCRIPT -->
+<script>
+let imagenes = [
+"bouquet1.jpeg","bouquet2.jpeg","bouquet3.jpeg","bouquet4.jpeg",
+"bouquet5.jpeg","bouquet6.jpeg","bouquet7.jpeg","bouquet8.jpeg",
+"bouquet9.jpeg","bouquet10.jpeg","bouquet11.jpeg","bouquet12.jpeg",
+"bouquet13.jpeg","bouquet14.jpeg","bouquet15.jpeg","bouquet16.jpeg",
+"bouquet17.jpeg","bouquet18.jpeg","bouquet19.jpeg","bouquet20.jpeg"
+];
+
+let precios = [
+"$300 MXN", "$350 MXN", "$400 MXN", "$450 MXN",
+"$300 MXN", "$320 MXN", "$380 MXN", "$410 MXN",
+"$290 MXN", "$360 MXN", "$390 MXN", "$420 MXN",
+"$310 MXN", "$370 MXN", "$430 MXN", "$460 MXN",
+"$340 MXN", "$380 MXN", "$400 MXN", "$450 MXN"
+];
+
+let index = 0;
+
+function abrir(i){
+  index = i;
+  document.getElementById("modal").style.display = "flex";
+  document.getElementById("imgGrande").src = imagenes[index];
+  document.getElementById("precioModal").innerText = precios[index];
+}
+
+function cerrar(){
+  document.getElementById("modal").style.display = "none";
+}
+
+function siguiente(){
+  index = (index + 1) % imagenes.length;
+  abrir(index);
+}
+
+function anterior(){
+  index = (index - 1 + imagenes.length) % imagenes.length;
+  abrir(index);
+}
+</script>
+
+</body>
+</html>
